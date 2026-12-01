@@ -1,22 +1,15 @@
 package endpoints4s.play.server
 
-import java.net.ServerSocket
-import org.apache.pekko.stream.scaladsl.Source
+import endpoints4s.algebra.server._
 import endpoints4s.{Invalid, Valid}
-import endpoints4s.algebra.server.{
-  BasicAuthenticationTestSuite,
-  ChunkedJsonEntitiesTestSuite,
-  DecodedUrl,
-  EndpointsTestSuite,
-  SumTypedEntitiesTestSuite,
-  TextEntitiesTestSuite
-}
+import org.apache.pekko.stream.scaladsl.Source
 import play.api.Mode
 import play.api.mvc.{Handler, RequestHeader}
 import play.api.routing.Router
 import play.api.test.FakeRequest
 import play.core.server.{DefaultNettyServerComponents, NettyServer, ServerConfig}
 
+import java.net.ServerSocket
 import scala.concurrent.Future
 
 class ServerInterpreterTest
@@ -25,6 +18,16 @@ class ServerInterpreterTest
     with ChunkedJsonEntitiesTestSuite[EndpointsTestApi]
     with SumTypedEntitiesTestSuite[EndpointsTestApi]
     with TextEntitiesTestSuite[EndpointsTestApi] {
+
+  "routesFromEndpoints" should {
+    "handle many endpoints" in {
+      import serverApi._
+      val endpoints = List.fill(100000)(putEndpoint.implementedBy(_ => ()))
+      val routes = serverApi.routesFromEndpoints(endpoints: _*)
+      assert(routes.isDefinedAt(FakeRequest("GET", "/")) === false)
+      assert(routes.isDefinedAt(FakeRequest("PUT", "/user/test")) === true)
+    }
+  }
 
   val serverApi: EndpointsTestApi = {
     object NettyServerComponents extends DefaultNettyServerComponents {
