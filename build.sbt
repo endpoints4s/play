@@ -29,6 +29,7 @@ inThisBuild(List(
   ),
   scalaVersion := "2.13.12",
   crossScalaVersions := Seq(scalaVersion.value, "3.3.1"),
+  scalacOptions ++= Seq("-deprecation", "-feature"),
   versionPolicyIgnoredInternalDependencyVersions := Some("^\\d+\\.\\d+\\.\\d+\\+\\d+".r)
 ))
 

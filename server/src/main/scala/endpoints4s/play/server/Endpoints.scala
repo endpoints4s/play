@@ -18,6 +18,7 @@ import play.api.mvc.{Handler => PlayHandler, _}
 import play.twirl.api.Html
 
 import scala.concurrent.Future
+import scala.language.implicitConversions
 import scala.util.control.NonFatal
 
 /** Interpreter for [[algebra.Endpoints]] that performs routing using Play framework, and uses
@@ -625,13 +626,8 @@ trait EndpointsWithCustomErrors
   def routesFromEndpoints(
       endpoints: ToPlayHandler*
   ): PartialFunction[RequestHeader, PlayHandler] =
-    Function.unlift { (request: RequestHeader) =>
-      def loop(es: Seq[ToPlayHandler]): Option[PlayHandler] =
-        es match {
-          case e +: es2 => e.playHandler(request).orElse(loop(es2))
-          case Nil      => None
-        }
-      loop(endpoints)
+    Function.unlift { request =>
+      endpoints.iterator.flatMap(_.playHandler(request)).nextOption()
     }
 
   implicit def EmptyEndpointToPlayHandler[A, B](
