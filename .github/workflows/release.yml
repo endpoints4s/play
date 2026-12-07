@@ -6,7 +6,7 @@ on:
 jobs:
 
   publish:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-26.04
     env:
       SBT_NATIVE_CLIENT: true
       PGP_PASSPHRASE: ${{ secrets.PGP_PASSPHRASE }}
