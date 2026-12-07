@@ -23,7 +23,7 @@ inThisBuild(List(
   developers := List(
     Developer("julienrf", "Julien Richard-Foy", "julien@richard-foy.fr", url("http://julien.richard-foy.fr"))
   ),
-  scalaVersion := "2.13.12",
+  scalaVersion := "2.13.14",
   crossScalaVersions := Seq(scalaVersion.value, "3.3.1"),
   scalacOptions ++= Seq("-deprecation", "-feature"),
   versionPolicyIgnoredInternalDependencyVersions := Some("^\\d+\\.\\d+\\.\\d+\\+\\d+".r)
