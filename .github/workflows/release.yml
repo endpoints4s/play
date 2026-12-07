@@ -22,7 +22,7 @@ jobs:
           java-version: adopt@1.11
       - uses: coursier/cache-action@v6.3
       - run: sbt versionCheck
-      - run: sbt ci-release
+      - run: sbt -Dsun.net.client.defaultReadTimeout=60000 debug ci-release
       - name: Generate site
         run: sbt makeSite
       - uses: JamesIves/github-pages-deploy-action@4.1.9
