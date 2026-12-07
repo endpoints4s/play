@@ -1,4 +1,3 @@
-import xerial.sbt.Sonatype.GitHubHosting
 import com.lightbend.paradox.markdown.Writer
 
 val playVersion      = "3.0.0"
@@ -17,10 +16,7 @@ val pekko            = {
 inThisBuild(List(
   versionPolicyIntention := Compatibility.None, //todo revert after release
   organization := "org.endpoints4s",
-  sonatypeProjectHosting := Some(
-    GitHubHosting("endpoints4s", "play", "julien@richard-foy.fr")
-  ),
-  homepage := Some(sonatypeProjectHosting.value.get.scmInfo.browseUrl),
+  homepage := Some(url("https://github.com/endpoints4s/play")),
   licenses := Seq(
     "MIT License" -> url("http://opensource.org/licenses/mit-license.php")
   ),
@@ -84,11 +80,9 @@ val documentation =
       autoAPIMappings := true,
       Compile / paradoxMaterialTheme := {
         val theme = (Compile / paradoxMaterialTheme).value
-        val repository =
-          (ThisBuild / sonatypeProjectHosting).value.get.scmInfo.browseUrl.toURI
         theme
-          .withRepository(repository)
-          .withSocial(repository)
+          .withRepository(uri("https://github.com/endpoints4s/play"))
+          .withSocial(uri("https://github.com/endpoints4s/play"))
           .withCustomStylesheet("snippets.css")
       },
       paradoxProperties ++= Map(
